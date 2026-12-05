@@ -149,15 +149,43 @@ def day3() -> tuple[int, int]:
     except Exception as e:
         sys.exit(f"Error reading input file: {e}")
     
+    total_aligned_sqares: int = 0
+    total_squares: int = 0
     side_length: int
     
     for row in range(len(grid)):
-        for col in range(len(row)):
-            if col == "#":
-                
-                pass
-    
-    return 0, 0
+        for col in range(len(grid[row])):
+            if grid[row][col] == "#":
+                # Looking for grid-aligned sqares.
+                side_length = 0
+                for side_horizontal_i in range(col + 1, len(grid[row])):
+                    side_length += 1
+                    if row + side_length >= len(grid):
+                        break
+                    if grid[row][side_horizontal_i] == "#" and grid[row + side_length][col] == "#" and grid[row + side_length][side_horizontal_i] == "#":
+                        total_aligned_sqares += 1
+                        total_squares += 1
+                # Looking for rotated sqares.
+                side_v_offset = 0
+                for side_diagonal_row_i in range(row + 1, len(grid)):
+                    side_h_offset = 0
+                    side_v_offset += 1
+                    for side_diagonal_col_i in range(col + 1, len(grid[row])):
+                        side_h_offset += 1
+                        if grid[row + side_v_offset][col + side_h_offset] == "#":
+                            target_row: int = row + side_h_offset
+                            target_col: int = col + side_v_offset * -1
+                            if target_row >= len(grid) or target_col < 0:
+                                continue
+                            if grid[target_row][target_col] == "#":
+                                target_row = target_row + side_v_offset
+                                target_col = target_col + side_h_offset
+                                if target_row >= len(grid) or target_col >= len(grid[row]):
+                                    continue
+                                if grid[target_row][target_col] == "#":
+                                    total_squares += 1
+            
+    return total_aligned_sqares, total_squares
 
 if __name__ == "__main__":
     main()

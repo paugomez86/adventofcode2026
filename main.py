@@ -1,10 +1,12 @@
 from collections.abc import Callable
+from math import ceil
+from itertools import batched
 import sys, os
 
 from config import *
 
 def main():
-    day3()
+    day4()
 
 def print_results(func):
     def wrapper():
@@ -133,7 +135,8 @@ def day2() -> tuple[int, int]:
 """
 Day 3
 Puzzle 1: The input is a grid of '#' and '.' characters representing trees and ground. The algorythm has to count the total sqares of equal height and width formed by trees on the edges.
-    Multiple squares may overlap in any possible way.
+    Squares must be grid-aligned and multiple squares may overlap in any possible way.
+Puzzle 2: Same as puzzle 1 but sqares may be rotated. They are not longer required to be grid-aligned.
 """
 @print_results
 def day3() -> tuple[int, int]:
@@ -186,6 +189,63 @@ def day3() -> tuple[int, int]:
                                     total_squares += 1
             
     return total_aligned_sqares, total_squares
+
+
+"""
+Day 3
+Puzzle 1: The input is a series of strings of colors represented with one letter and interrogation signs. Those are wildcards. The puzzle consists of guessing an instruction in the form of a substring of one-letter colors that, once concatenated
+    as many times as needed to cover (or surpass) the length of the input string, the colors match ignoring the wildcard interrogation characters. For example, to solve "r??g?", the instruction could be "rg" because it becomes "rgrgrg" which matches
+    the given input. The algorythm has to guess the shortest number of instructions needed to solve the whole input list. The colors needed are not important.
+Puzzle 2: Same as puzzle 1 but instead of a list of strings, the whole input has to be treated as one long string.
+"""
+@print_results
+def day4() -> tuple[int, int]:
+    def is_valid_instruction_length(barcode: list[str], instruction_length: int) -> bool:
+        instruction_set: list[str] = ["?"] * instruction_length
+        for batch in batched(barcode, instruction_length):
+            for i, (a, b) in enumerate(zip(batch, instruction_set)):
+                if a == "?" or a == b:
+                    continue
+                if b == "?" and a != "?":
+                    instruction_set[i] = a
+                    continue
+                if a != b:
+                    return False
+        return True
+    
+    barcodes: list[str] = []
+    
+    try:
+        input_path: str = os.path.join(INPUT_FOLDER, INPUT_FILE_DAY4)
+        """ input_path = "inputs/test" """
+        with open(input_path) as f:
+            barcodes = [s for s in f.read().split("\n")]
+    except FileNotFoundError:
+        sys.exit(f"Input file not found: {input_path}")
+    except Exception as e:
+        sys.exit(f"Error reading input file: {e}")
+    
+    total_instructions: int = 0
+    
+    for barcode in barcodes:
+        for instruction_length in range(1, len(barcode) + 1):
+            if is_valid_instruction_length(barcode, instruction_length):
+                total_instructions += instruction_length
+                break
+   
+                
+    ### Puzzle 2
+    
+    long_barcode: str = "".join(barcodes)
+    long_total_instructions: int = 0
+    
+    for instruction_length in range(1, len(long_barcode) + 1):
+        if is_valid_instruction_length(long_barcode, instruction_length):
+            long_total_instructions += instruction_length
+            break
+      
+    return total_instructions, long_total_instructions
+
 
 if __name__ == "__main__":
     main()

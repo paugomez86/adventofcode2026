@@ -1,4 +1,4 @@
-INPUT_FOLDER = "inputs"
+INPUT_FOLDER = "input"
 INPUT_FILE_DAY1 = "day1"
 INPUT_FILE_DAY2 = "day2"
 INPUT_FILE_DAY3 = "day3"

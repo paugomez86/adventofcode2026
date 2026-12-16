@@ -1,7 +1,7 @@
 import os, sys
 
-from config import *
-from days.helpers import *
+from config import INPUT_FOLDER, INPUT_FILE_DAY3
+from helpers import *
 
 """
 Day 3
@@ -11,7 +11,7 @@ Puzzle 2: Same as puzzle 1 but sqares may be rotated. They are not longer requir
 """
 @timer
 @print_results
-def day3() -> tuple[int, int]:
+def main() -> tuple[int, int]:
     grid: list[str] = []
     
     # Reading input file
@@ -61,3 +61,7 @@ def day3() -> tuple[int, int]:
                                     total_squares += 1
             
     return total_aligned_sqares, total_squares
+
+
+if __name__ == "__main__":
+    main()

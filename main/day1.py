@@ -1,7 +1,7 @@
 import os, sys
 
-from config import *
-from days.helpers import *
+from config import INPUT_FOLDER, INPUT_FILE_DAY1
+from helpers import *
 
 """
 Day 1
@@ -10,7 +10,7 @@ Puzzle 2: Same as the puzzle 1 but with the three less common numbers in the lis
 """
 @timer
 @print_results
-def day1() -> tuple[int, int]:
+def main() -> tuple[int, int]:
     numbers_dict: dict[int, int] = {}
     
     # Reading input file
@@ -47,3 +47,7 @@ def day1() -> tuple[int, int]:
         least_common_multiplied = least_common_multiplied * item[0]
     
     return most_common_multiplied, least_common_multiplied
+
+
+if __name__ == "__main__":
+    main()

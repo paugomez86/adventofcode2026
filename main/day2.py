@@ -1,7 +1,7 @@
 import os, sys
 
-from config import *
-from days.helpers import *
+from config import INPUT_FOLDER, INPUT_FILE_DAY2
+from helpers import *
 
 """
 Day 2
@@ -13,7 +13,7 @@ Puzzle 2: Rearrange the original input route so the robot has to follow the long
 """
 @timer
 @print_results
-def day2() -> tuple[int, int]:
+def main() -> tuple[int, int]:
     original_route: str
     
     # Reading input file
@@ -73,3 +73,6 @@ def day2() -> tuple[int, int]:
         checkpoint_from = checkpoint_to
     
     return original_total_distance, longest_total_distance
+
+if __name__ == "__main__":
+    main()

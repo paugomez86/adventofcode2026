@@ -2,8 +2,8 @@ import os, sys
 
 from itertools import batched
 
-from config import *
-from days.helpers import *
+from config import INPUT_FOLDER, INPUT_FILE_DAY4
+from helpers import *
 
 """
 Day 4
@@ -14,7 +14,7 @@ Puzzle 2: Same as puzzle 1 but instead of a list of strings, the whole input has
 """
 @timer
 @print_results
-def day4() -> tuple[int, int]:
+def main() -> tuple[int, int]:
     def is_valid_instruction_length(barcode: list[str], instruction_length: int) -> bool:
         instruction_set: list[str] = ["?"] * instruction_length
         for batch in batched(barcode, instruction_length):
@@ -58,3 +58,7 @@ def day4() -> tuple[int, int]:
             break
       
     return total_instructions, long_total_instructions
+
+
+if __name__ == "__main__":
+    main()

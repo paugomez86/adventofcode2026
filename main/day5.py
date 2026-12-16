@@ -1,7 +1,7 @@
 import os, re, sys
 
-from config import *
-from days.helpers import *
+from config import INPUT_FOLDER, INPUT_FILE_DAY5
+from helpers import *
 
 """
 Day 5: A series of buttons that represent each one a mathmatical operation is given (append number, multiply by X, divide by X, replace number, turn to octal, and backspace a digit).
@@ -10,7 +10,7 @@ Puzzle 2: There is no max of 3 buttons combination to calculate the whole result
 """
 @timer
 @print_results
-def day5() -> tuple[int, int]:
+def main() -> tuple[int, int]:
     # Reading input file
     try:
         input_path: str = os.path.join(INPUT_FOLDER, INPUT_FILE_DAY5)
@@ -99,3 +99,6 @@ def push_button(current_value: int, btn: str) -> int:
         current_value = replace(current_value, from_num, to_num)
     
     return current_value
+
+if __name__ == "__main__":
+    main()

@@ -11,3 +11,6 @@ wheels/
 
 # Input files
 /input/*
+
+# Grid file
+grid.txt

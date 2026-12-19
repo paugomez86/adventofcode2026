@@ -16,7 +16,7 @@ node3_target_coords: tuple[int, int] = (56,35)
 
 @timer
 @print_results
-def main() -> tuple[int, int]:
+def main() -> tuple[str, str]:
     nodes: dict[str, set[str]] = {}
     grid: list[list[str]] = []
     
@@ -26,7 +26,7 @@ def main() -> tuple[int, int]:
         input_path: str = os.path.join(INPUT_FOLDER, INPUT_FILE_DAY6)
         with open(input_path) as f: 
             for item in f:
-                node, neighbors  = item.strip().split("-")
+                node, neighbors = item.strip().split("-")
                 if node not in nodes:
                     nodes[node] = set()
                 for n in neighbors.split(","):
